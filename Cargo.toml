@@ -13,7 +13,7 @@ keywords    = ["iced", "plot", "widget", "wgpu", "plotting"]
 [dependencies]
 bytemuck = { version = "1.25", features = ["derive"] }
 glam     = "0.25"
-iced     = { version = "0.14", features = ["advanced"] }
+iced     = {git = "https://github.com/IcyTv/iced", branch = "master", features = ["advanced"] }
 indexmap = "2.14"
 
 [features]
@@ -24,7 +24,7 @@ canvas  = ["iced/canvas"]
 getrandom = { version = "0.4", features = ["wasm_js"] }
 
 [dev-dependencies]
-iced       = { version = "0.14", features = ["canvas", "sysinfo"] }
+iced       = { git = "https://github.com/IcyTv/iced", branch = "master", features = ["canvas", "sysinfo"] }
 rand       = "0.10"
 rand_distr = "0.6"
 
