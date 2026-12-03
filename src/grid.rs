@@ -34,8 +34,8 @@ impl Grid {
         let shader = device.create_shader_module(include_wgsl!("shaders/grid.wgsl"));
         let layout = device.create_pipeline_layout(&PipelineLayoutDescriptor {
             label: Some("Grid Pipeline Layout"),
-            bind_group_layouts: &[camera_bgl],
-            push_constant_ranges: &[],
+            bind_group_layouts: &[Some(camera_bgl)],
+            immediate_size: 0,
         });
         let pipeline = device.create_render_pipeline(&RenderPipelineDescriptor {
             label: Some("Grid Pipeline"),
@@ -87,7 +87,7 @@ impl Grid {
                 mask: !0,
                 alpha_to_coverage_enabled: false,
             },
-            multiview: None,
+            multiview_mask: None,
             cache: None,
         });
         self.pipeline = Some(pipeline);

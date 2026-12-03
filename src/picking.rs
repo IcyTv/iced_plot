@@ -431,6 +431,7 @@ impl PickingPass {
                 depth_stencil_attachment: None,
                 occlusion_query_set: None,
                 timestamp_writes: None,
+                multiview_mask: None,
             });
 
             let w = self.size_w as f32;
@@ -673,8 +674,8 @@ impl PickingPass {
         let shader = device.create_shader_module(include_wgsl!("shaders/pick_markers.wgsl"));
         let layout = device.create_pipeline_layout(&PipelineLayoutDescriptor {
             label: Some("pick layout"),
-            bind_group_layouts: &[camera_bgl],
-            push_constant_ranges: &[],
+            bind_group_layouts: &[Some(camera_bgl)],
+            immediate_size: 0,
         });
         let pipeline = device.create_render_pipeline(&RenderPipelineDescriptor {
             label: Some("pick pipeline"),
@@ -738,7 +739,7 @@ impl PickingPass {
             },
             depth_stencil: None,
             multisample: MultisampleState::default(),
-            multiview: None,
+            multiview_mask: None,
             cache: None,
         });
         self.pipeline = Some(pipeline);

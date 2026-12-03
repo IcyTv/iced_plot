@@ -357,7 +357,7 @@ impl PlotRenderer {
             address_mode_w: AddressMode::ClampToEdge,
             mag_filter: FilterMode::Nearest,
             min_filter: FilterMode::Nearest,
-            mipmap_filter: FilterMode::Nearest,
+            mipmap_filter: MipmapFilterMode::Nearest,
             ..SamplerDescriptor::default()
         });
         Self {
@@ -628,8 +628,8 @@ impl PlotRenderer {
         let shader = device.create_shader_module(include_wgsl!("../shaders/markers.wgsl"));
         let layout = device.create_pipeline_layout(&PipelineLayoutDescriptor {
             label: Some("markers layout"),
-            bind_group_layouts: &[&self.camera_bgl],
-            push_constant_ranges: &[],
+            bind_group_layouts: &[Some(&self.camera_bgl)],
+            immediate_size: 0,
         });
         let pipeline = device.create_render_pipeline(&RenderPipelineDescriptor {
             label: Some("markers pipeline"),
@@ -695,7 +695,7 @@ impl PlotRenderer {
             },
             depth_stencil: None,
             multisample: msaa_state(),
-            multiview: None,
+            multiview_mask: None,
             cache: None,
         });
         self.pipelines.marker = Some(pipeline);
@@ -708,8 +708,8 @@ impl PlotRenderer {
         let shader = device.create_shader_module(include_wgsl!("../shaders/line.wgsl"));
         let layout = device.create_pipeline_layout(&PipelineLayoutDescriptor {
             label: Some("line layout"),
-            bind_group_layouts: &[&self.camera_bgl],
-            push_constant_ranges: &[],
+            bind_group_layouts: &[Some(&self.camera_bgl)],
+            immediate_size: 0,
         });
         let pipeline = device.create_render_pipeline(&RenderPipelineDescriptor {
             label: Some("line pipeline"),
@@ -805,7 +805,7 @@ impl PlotRenderer {
             },
             depth_stencil: None,
             multisample: msaa_state(),
-            multiview: None,
+            multiview_mask: None,
             cache: None,
         });
         self.pipelines.line = Some(pipeline);
@@ -818,8 +818,8 @@ impl PlotRenderer {
         let shader = device.create_shader_module(include_wgsl!("../shaders/fill.wgsl"));
         let layout = device.create_pipeline_layout(&PipelineLayoutDescriptor {
             label: Some("fill layout"),
-            bind_group_layouts: &[&self.camera_bgl],
-            push_constant_ranges: &[],
+            bind_group_layouts: &[Some(&self.camera_bgl)],
+            immediate_size: 0,
         });
         let pipeline = device.create_render_pipeline(&RenderPipelineDescriptor {
             label: Some("fill pipeline"),
@@ -866,7 +866,7 @@ impl PlotRenderer {
             },
             depth_stencil: None,
             multisample: msaa_state(),
-            multiview: None,
+            multiview_mask: None,
             cache: None,
         });
         self.pipelines.fill = Some(pipeline);
@@ -880,7 +880,7 @@ impl PlotRenderer {
         let layout = device.create_pipeline_layout(&PipelineLayoutDescriptor {
             label: Some("overlay layout"),
             bind_group_layouts: &[],
-            push_constant_ranges: &[],
+            immediate_size: 0,
         });
         let pipeline = device.create_render_pipeline(&RenderPipelineDescriptor {
             label: Some("overlay pipeline"),
@@ -928,7 +928,7 @@ impl PlotRenderer {
             },
             depth_stencil: None,
             multisample: msaa_state(),
-            multiview: None,
+            multiview_mask: None,
             cache: None,
         });
         self.pipelines.overlay = Some(pipeline);
@@ -942,7 +942,7 @@ impl PlotRenderer {
         let layout = device.create_pipeline_layout(&PipelineLayoutDescriptor {
             label: Some("line overlay layout"),
             bind_group_layouts: &[],
-            push_constant_ranges: &[],
+            immediate_size: 0,
         });
         let pipeline = device.create_render_pipeline(&RenderPipelineDescriptor {
             label: Some("line overlay pipeline"),
@@ -989,7 +989,7 @@ impl PlotRenderer {
             },
             depth_stencil: None,
             multisample: msaa_state(),
-            multiview: None,
+            multiview_mask: None,
             cache: None,
         });
         self.pipelines.line_overlay = Some(pipeline);
@@ -1002,8 +1002,8 @@ impl PlotRenderer {
         let shader = device.create_shader_module(include_wgsl!("../shaders/composite.wgsl"));
         let layout = device.create_pipeline_layout(&PipelineLayoutDescriptor {
             label: Some("plot composite layout"),
-            bind_group_layouts: &[&self.composite_bgl],
-            push_constant_ranges: &[],
+            bind_group_layouts: &[Some(&self.composite_bgl)],
+            immediate_size: 0,
         });
         let pipeline = device.create_render_pipeline(&RenderPipelineDescriptor {
             label: Some("plot composite pipeline"),
@@ -1046,7 +1046,7 @@ impl PlotRenderer {
             },
             depth_stencil: None,
             multisample: MultisampleState::default(),
-            multiview: None,
+            multiview_mask: None,
             cache: None,
         });
         self.pipelines.composite = Some(pipeline);
@@ -1685,6 +1685,7 @@ impl PlotRenderer {
                 depth_stencil_attachment: None,
                 occlusion_query_set: None,
                 timestamp_writes: None,
+                multiview_mask: None,
             });
 
             // Set viewport and scissor to respect bounds
@@ -1756,6 +1757,7 @@ impl PlotRenderer {
                 depth_stencil_attachment: None,
                 occlusion_query_set: None,
                 timestamp_writes: None,
+                multiview_mask: None,
             });
 
             // Set viewport and scissor for selection overlay as well
@@ -1796,6 +1798,7 @@ impl PlotRenderer {
                 depth_stencil_attachment: None,
                 occlusion_query_set: None,
                 timestamp_writes: None,
+                multiview_mask: None,
             });
 
             // Set viewport and scissor for crosshairs overlay
@@ -1819,6 +1822,7 @@ impl PlotRenderer {
                 depth_stencil_attachment: None,
                 occlusion_query_set: None,
                 timestamp_writes: None,
+                multiview_mask: None,
             });
 
             pass.set_viewport(

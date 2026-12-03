@@ -51,12 +51,12 @@ pub struct GridStyle {
 
 /// Returns the default plot style derived from the current application theme.
 pub fn default_style(theme: &Theme) -> PlotStyle {
-    let palette = theme.extended_palette();
+    let palette = theme.palette();
     let grid_base = palette.background.base.text;
 
     PlotStyle {
-        frame: container::background(theme.palette().background),
-        plot_area: container::background(theme.palette().background),
+        frame: container::background(palette.background.base.color),
+        plot_area: container::background(palette.background.base.color),
         legend: container::Style {
             background: Some(palette.background.weakest.color.into()),
             text_color: Some(palette.background.weakest.text),

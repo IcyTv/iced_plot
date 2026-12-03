@@ -1,7 +1,7 @@
 use iced::{
     Element, Length, Point, Rectangle, Theme, Vector,
     advanced::{
-        Clipboard, Layout, Renderer as _, Shell, Widget, layout, overlay, renderer,
+        Layout, Renderer as _, Shell, Widget, layout, overlay, renderer,
         widget::{Tree, tree},
     },
     alignment::{Horizontal, Vertical},
@@ -165,12 +165,8 @@ impl<Message> Widget<Message, Theme, iced::Renderer> for PositionedOverlay<'_, M
         self.content.as_widget().state()
     }
 
-    fn children(&self) -> Vec<Tree> {
-        self.content.as_widget().children()
-    }
-
-    fn diff(&self, tree: &mut Tree) {
-        self.content.as_widget().diff(tree);
+    fn diff(&mut self, tree: &mut Tree) {
+        self.content.as_widget_mut().diff(tree);
     }
 
     fn size(&self) -> iced::Size<Length> {
@@ -219,7 +215,6 @@ impl<Message> Widget<Message, Theme, iced::Renderer> for PositionedOverlay<'_, M
         layout: Layout<'_>,
         cursor: mouse::Cursor,
         renderer: &iced::Renderer,
-        clipboard: &mut dyn Clipboard,
         shell: &mut Shell<'_, Message>,
         viewport: &Rectangle,
     ) {
@@ -229,9 +224,9 @@ impl<Message> Widget<Message, Theme, iced::Renderer> for PositionedOverlay<'_, M
             mouse::Cursor::Unavailable
         };
         if let Some(layout) = layout.children().next() {
-            self.content.as_widget_mut().update(
-                tree, event, layout, cursor, renderer, clipboard, shell, viewport,
-            );
+            self.content
+                .as_widget_mut()
+                .update(tree, event, layout, cursor, renderer, shell, viewport);
         }
     }
 
@@ -288,8 +283,11 @@ impl<Message> Widget<Message, Theme, iced::Renderer> for PositionedOverlay<'_, M
         renderer: &iced::Renderer,
         viewport: &Rectangle,
         translation: Vector,
-    ) -> Option<overlay::Element<'b, Message, Theme, iced::Renderer>> {
-        let layout = layout.children().next()?;
+    ) -> Vec<overlay::Element<'b, Message, Theme, iced::Renderer>> {
+        let Some(layout) = layout.children().next() else {
+            return Vec::new();
+        };
+
         self.content
             .as_widget_mut()
             .overlay(tree, layout, renderer, viewport, translation)
